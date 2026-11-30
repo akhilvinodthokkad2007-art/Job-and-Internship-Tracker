@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Job and Internship Tracker</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2855d9;
+            --primary-dark: #183ba4;
+            --text: #17243b;
+            --muted: #5b6980;
+            --border: #dce4ef;
+            --background: #f3f6fc;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 32px));
+            margin: auto;
+        }
+
+        a {
+            color: var(--primary);
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content,
+        .navigation,
+        .section-heading,
+        .button-group,
+        .status-form {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-content {
+            justify-content: space-between;
+            padding: 20px 0;
+        }
+
+        .brand {
+            color: var(--text);
+            font-size: 1.15rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .navigation {
+            flex-wrap: wrap;
+        }
+
+        .navigation a {
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .navigation a:hover,
+        .navigation .active {
+            background: #edf2ff;
+            color: var(--primary);
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin: 30px 0 24px;
+            padding: 34px;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #182f79, #4167e8);
+            color: white;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: #dce5ff;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+        }
+
+        .hero h1 {
+            max-width: 650px;
+            margin: 0 0 12px;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin-bottom: 0;
+            color: #e1e8ff;
+        }
+
+        .button,
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 16px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            background: var(--primary);
+            color: white;
+            font: inherit;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .button:hover,
+        button:hover {
+            background: var(--primary-dark);
+        }
+
+        .hero-button {
+            flex-shrink: 0;
+            background: white;
+            color: var(--primary-dark);
+        }
+
+        .hero-button:hover {
+            background: #e8eeff;
+        }
+
+        .secondary-button {
+            border-color: var(--border);
+            background: white;
+            color: var(--primary);
+        }
+
+        .secondary-button:hover {
+            background: #edf2ff;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .summary-card,
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 4px 18px rgba(27, 47, 83, 0.04);
+        }
+
+        .summary-card {
+            padding: 22px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .summary-card.interview {
+            border-top-color: #a46708;
+        }
+
+        .summary-card.selected {
+            border-top-color: #15804a;
+        }
+
+        .summary-label {
+            color: var(--muted);
+        }
+
+        .summary-number {
+            display: block;
+            margin-top: 5px;
+            color: var(--text);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .card {
+            margin: 24px 0;
+            padding: 26px;
+        }
+
+        .section-heading {
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin: 0 0 6px;
+            font-size: 1.35rem;
+        }
+
+        .description {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            border: 1px solid #b9c6d9;
+            border-radius: 8px;
+            background: white;
+            color: var(--text);
+            font: inherit;
+        }
+
+        input:focus-visible,
+        select:focus-visible,
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #93b4ff;
+            outline-offset: 3px;
+        }
+
+        .form-footer {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .form-footer p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .prefill-message {
+            margin-bottom: 18px;
+            padding: 12px 15px;
+            border: 1px solid #bfd2ff;
+            border-radius: 8px;
+            background: #edf3ff;
+            color: #183ba4;
+        }
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            align-items: end;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #f6f8fc;
+        }
+
+        .button-group {
+            flex-wrap: wrap;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f0f4fc;
+            color: #42516b;
+            font-size: 0.85rem;
+        }
+
+        tbody tr:hover {
+            background: #f8faff;
+        }
+
+        .company-name {
+            font-weight: bold;
+        }
+
+        .type-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #eef2ff;
+            color: #3448a5;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .status-form select {
+            min-width: 125px;
+        }
+
+        .small-button {
+            padding: 9px 12px;
+            font-size: 0.9rem;
+        }
+
+        .delete-button {
+            border: 1px solid #f0bdc5;
+            background: #fff1f3;
+            color: #a82337;
+        }
+
+        .delete-button:hover {
+            background: #ffe0e5;
+        }
+
+        .empty-state {
+            padding: 35px 20px;
+            border: 1px dashed #b9c6d9;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .empty-state h3 {
+            margin-top: 0;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+        }
+
+        footer {
+            padding: 10px 0 28px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        @media (max-width: 950px) {
+            .fields,
+            .filter-form {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: calc(100% - 24px);
+            }
+
+            .header-content,
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .fields,
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+
+            .hero,
+            .card {
+                padding: 22px;
+            }
+
+            .status-form {
+                align-items: stretch;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a class="brand" href="{{ url_for('home') }}">
+            Job & Internship Tracker
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="active" href="{{ url_for('home') }}"
+               aria-current="page">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('companies') }}">
+                Find Companies
+            </a>
+
+            <a href="#add-application">
+                Add Application
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- INTRODUCTION -->
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">YOUR CAREER WORKSPACE</p>
+
+            <h1>Your next opportunity starts with a clear plan.</h1>
+
+            <p>
+                Explore target companies, organise your applications,
+                and follow every step of your progress.
+            </p>
+        </div>
+
+        <a class="button hero-button"
+           href="{{ url_for('companies') }}">
+            Find a company
+        </a>
+    </section>
+
+    <!-- DASHBOARD TOTALS -->
+
+    <section class="summary" aria-label="Application summary">
+
+        <div class="summary-card">
+            <span class="summary-label">Total applications</span>
+            <span class="summary-number">{{ total }}</span>
+        </div>
+
+        <div class="summary-card">
+            <span class="summary-label">Applied</span>
+            <span class="summary-number">
+                {{ status_counts.get("Applied", 0) }}
+            </span>
+        </div>
+
+        <div class="summary-card interview">
+            <span class="summary-label">Interviews</span>
+            <span class="summary-number">
+                {{ status_counts.get("Interview", 0) }}
+            </span>
+        </div>
+
+        <div class="summary-card selected">
+            <span class="summary-label">Selected</span>
+            <span class="summary-number">
+                {{ status_counts.get("Selected", 0) }}
+            </span>
+        </div>
+
+    </section>
+
+    <!-- ADD APPLICATION -->
+
+    <section class="card" id="add-application">
+
+        <div class="section-heading">
+            <div>
+                <h2>Add an application</h2>
+                <p class="description">
+                    Record a job or internship you have applied for.
+                </p>
+            </div>
+        </div>
+
+        {% if prefill_company %}
+        <div class="prefill-message" role="status">
+            Company selected: {{ prefill_company }}.
+            Enter the role and application details below.
+        </div>
+        {% endif %}
+
+        <form action="{{ url_for('add_application') }}"
+              method="post">
+
+            <div class="fields">
+
+                <div class="field">
+                    <label for="company">Company</label>
+
+                    <input
+                        id="company"
+                        name="company"
+                        value="{{ prefill_company }}"
+                        maxlength="100"
+                        placeholder="Example: Infosys"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="role">Role</label>
+
+                    <input
+                        id="role"
+                        name="role"
+                        maxlength="100"
+                        placeholder="Example: Python Intern"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="application_type">Type</label>
+
+                    <select
+                        id="application_type"
+                        name="application_type"
+                        required
+                    >
+                        <option value="Job">Job</option>
+                        <option value="Internship">
+                            Internship
+                        </option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="date_applied">
+                        Date applied
+                    </label>
+
+                    <input
+                        id="date_applied"
+                        type="date"
+                        name="date_applied"
+                        value="{{ today }}"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-footer">
+                <button type="submit">
+                    Add application
+                </button>
+
+                <p>
+                    New applications start with the status “Applied”.
+                </p>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- APPLICATION LIST -->
+
+    <section class="card">
+
+        <div class="section-heading">
+            <div>
+                <h2>My applications</h2>
+
+                <p class="description">
+                    {{ applications | length }} result(s) shown.
+                    Search, filter, and update your records.
+                </p>
+            </div>
+
+            <a
+                class="button secondary-button"
+                href="{{ url_for('export_applications') }}"
+            >
+                Download all as CSV
+            </a>
+        </div>
+
+        <!-- SEARCH AND FILTERS -->
+
+        <form
+            class="filter-form"
+            action="{{ url_for('home') }}"
+            method="get"
+        >
+
+            <div class="field">
+                <label for="application-search">
+                    Search company or role
+                </label>
+
+                <input
+                    id="application-search"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Example: Infosys or Python"
+                >
+            </div>
+
+            <div class="field">
+                <label for="status-filter">Status</label>
+
+                <select id="status-filter" name="status">
+                    <option value="">All statuses</option>
+
+                    {% for item in statuses %}
+                    <option
+                        value="{{ item }}"
+                        {% if status_filter == item %}selected{% endif %}
+                    >
+                        {{ item }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="type-filter">Type</label>
+
+                <select
+                    id="type-filter"
+                    name="application_type"
+                >
+                    <option value="">All types</option>
+
+                    {% for item in application_types %}
+                    <option
+                        value="{{ item }}"
+                        {% if type_filter == item %}selected{% endif %}
+                    >
+                        {{ item }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button type="submit">Search</button>
+
+                <a
+                    class="button secondary-button"
+                    href="{{ url_for('home') }}"
+                >
+                    Clear
+                </a>
+            </div>
+
+        </form>
+
+        <!-- RESULTS TABLE -->
+
+        {% if applications %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Company</th>
+                        <th scope="col">Role</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Date applied</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td class="company-name">
+                            {{ application.company }}
+                        </td>
+
+                        <td>{{ application.role }}</td>
+
+                        <td>
+                            <span class="type-badge">
+                                {{ application.application_type }}
+                            </span>
+                        </td>
+
+                        <td>{{ application.date_applied }}</td>
+
+                        <td>
+                            <form
+                                class="status-form"
+                                action="{{ url_for(
+                                    'update_status',
+                                    application_id=application.id
+                                ) }}"
+                                method="post"
+                            >
+                                <select
+                                    name="status"
+                                    aria-label="Status for {{ application.company }}"
+                                >
+                                    {% for status in statuses %}
+                                    <option
+                                        value="{{ status }}"
+                                        {% if application.status == status %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        {{ status }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+
+                                <button
+                                    class="small-button"
+                                    type="submit"
+                                >
+                                    Save
+                                </button>
+                            </form>
+                        </td>
+
+                        <td>
+                            <form
+                                action="{{ url_for(
+                                    'delete_application',
+                                    application_id=application.id
+                                ) }}"
+                                method="post"
+                                onsubmit="return confirm(
+                                    'Delete this application permanently?'
+                                );"
+                            >
+                                <button
+                                    class="delete-button small-button"
+                                    type="submit"
+                                    aria-label="Delete application at {{ application.company }}"
+                                >
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            {% if search or status_filter or type_filter %}
+                <h3>No matching applications</h3>
+
+                <p>
+                    Try a different company name, role, or filter.
+                </p>
+
+                <a
+                    class="button secondary-button"
+                    href="{{ url_for('home') }}"
+                >
+                    Clear filters
+                </a>
+            {% else %}
+                <h3>Start tracking your opportunities</h3>
+
+                <p>
+                    Add your first application or explore your
+                    company directory.
+                </p>
+
+                <a class="button" href="#add-application">
+                    Add your first application
+                </a>
+            {% endif %}
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer class="container">
+    Job and Internship Tracker · Keep your next step organised.
+</footer>
+
+</body>
+</html>
