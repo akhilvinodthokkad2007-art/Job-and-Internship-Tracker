@@ -44,20 +44,35 @@ A web browser is used to access and interact with the application through its lo
 
 # 📂 PROJECT STRUCTURE
   Job and Internship Tracker/
+  
 │
+
 ├── app.py
+
 │
+
 ├── templates/
+
 │   └── index.html
+
 │
+
 ├── static/
+
 │   └── style.css
+
 │
+
 ├── database/
+
 │   └── job_tracker.sql
+
 │
+
 ├── requirements.txt
+
 │
+
 └── README.md
 
 
@@ -100,8 +115,11 @@ The application can be hosted on a cloud platform so that users can access their
 
 👨‍💻 Developed By
 Akhil V - BCA(Hons) in Data Science and AI @Asian School of Business , Trivandrum
+
 Aaron A R - BCA(Hons) in Data Science and AI @Asian School of Business , Trivandrum
+
 Amanathullah S - BCA(Hons) in Data Science and AI @Asian School of Business , Trivandrum
+
 Akshay Pradeep - BCA(Hons) in Data Science and AI @Asian School of Business , Trivandrum
 
 
