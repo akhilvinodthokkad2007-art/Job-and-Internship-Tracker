@@ -1,4 +1,7 @@
-# Job-and-Internship-Tracker
+💼 Internship and Job Tracker
+A web-based application developed using Python, Flask, and MySQL to help students and job seekers manage their job and internship applications in one place.
+
+#📌 Project Description
 It is mini project named Job and Internship Tracker using python It helps the students and freshers to find Job opening and Internship Availability  It is the project which done in python The main purpose of this project to provide a simple platform where users can add, view, update, and track their job and internship applications. Users can enter details such as company name, job role, application type, date of application, and application status.
 
 The system helps users maintain a record of their applications and monitor their progress throughout the recruitment process. The application status can be updated as Applied, Interview, Selected, or Rejected.
@@ -9,7 +12,7 @@ The project is especially useful for college students, fresh graduates, and job 
 
 
 
-# Technologies Used
+#  💻 TECHNOLOGIES USED
     ## Technologies Used
 
 ### 1. Python
@@ -39,7 +42,7 @@ A web browser is used to access and interact with the application through its lo
 
 
 
-# Project Structure
+# 📂 PROJECT STRUCTURE
   Job and Internship Tracker/
 │
 ├── app.py
@@ -58,7 +61,7 @@ A web browser is used to access and interact with the application through its lo
 └── README.md
 
 
-# Future Enhancement 
+# 🚀 FUTURE ENHANCEMENTS
 
 ## Future Enhancements
 
@@ -93,5 +96,12 @@ The application can be improved with a responsive design so that users can acces
 
 ### 10. Cloud Deployment
 The application can be hosted on a cloud platform so that users can access their job and internship records from anywhere through the internet.
+
+
+👨‍💻 Developed By
+Akhil V - BCA(Hons) in Data Science and AI @Asian School of Business , Trivandrum
+Aaron A R - BCA(Hons) in Data Science and AI @Asian School of Business , Trivandrum
+Amanathullah S - BCA(Hons) in Data Science and AI @Asian School of Business , Trivandrum
+Akshay Pradeep - BCA(Hons) in Data Science and AI @Asian School of Business , Trivandrum
 
 
